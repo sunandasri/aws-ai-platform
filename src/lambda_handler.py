@@ -2,10 +2,13 @@ import json
 import os
 import urllib.parse
 from typing import Any
+
 import boto3
 
 s3_client = boto3.client("s3")
-bedrock_client = boto3.client("bedrock-runtime", region_name=os.getenv("AWS_REGION", "us-east-1"))
+bedrock_client = boto3.client(
+    "bedrock-runtime", region_name=os.getenv("AWS_REGION", "ap-southeast-2")
+)
 
 BEDROCK_MODEL_ID = "amazon.titan-embed-text-v2:0"
 
@@ -55,7 +58,7 @@ def handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
         try:
             embedding = generate_bedrock_embedding(sample_chunk)
             embedding_dim = len(embedding)
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             print(f"[Ingestion Warning] Bedrock invoke fallback (mock mode): {e}")
             embedding_dim = 1024  # Standard Titan V2 dimension
 
@@ -70,5 +73,7 @@ def handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
 
     return {
         "statusCode": 200,
-        "body": json.dumps({"message": "Ingestion successful", "processed": processed_files}),
+        "body": json.dumps(
+            {"message": "Ingestion successful", "processed": processed_files}
+        ),
     }

@@ -60,7 +60,7 @@ resource "aws_security_group" "rds_sg" {
 resource "aws_db_instance" "postgres_vector" {
   identifier        = "p4-pgvector-instance"
   engine            = "postgres"
-  engine_version    = "16.3"
+  engine_version    = "16.9"
   instance_class    = "db.t4g.micro" # Free-tier / lowest cost class
   allocated_storage = 20             # 20 GB gp3
   storage_type      = "gp3"

@@ -1,5 +1,6 @@
 import json
 from unittest.mock import MagicMock, patch
+
 from src.lambda_handler import handler
 
 
@@ -8,7 +9,9 @@ from src.lambda_handler import handler
 def test_lambda_s3_event_trigger(mock_bedrock, mock_s3):
     # Mock S3 response
     mock_s3.get_object.return_value = {
-        "Body": MagicMock(read=lambda: b"Enterprise Q3 Financial Disclosures and Audit Policies.")
+        "Body": MagicMock(
+            read=lambda: b"Enterprise Q3 Financial Disclosures and Audit Policies."
+        )
     }
 
     # Mock Bedrock response (1024-dim embedding)
